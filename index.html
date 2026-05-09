@@ -842,6 +842,58 @@ body::before {
   canvas {
     max-height: 300px;
   }
+
+  /* NEW MOBILE FIXES */
+  .fund-total-bar {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 24px;
+    gap: 16px;
+  }
+
+  .ft-val {
+    font-size: 20px;
+  }
+
+  .chart-grid, .chart-grid-3, .drawdown-hero {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .metric-card {
+    padding: 20px;
+  }
+
+  .metric-val {
+    font-size: 32px;
+  }
+
+  .chart-card {
+    padding: 20px;
+  }
+
+  .dd-number-card {
+    padding: 24px;
+  }
+
+  .dd-big {
+    font-size: 52px;
+  }
+
+  /* Table responsiveness */
+  .equity-table th:nth-child(4),
+  .equity-table td:nth-child(4) {
+    display: none; /* Hide PnL Bar on mobile to save space */
+  }
+
+  .equity-table th, .equity-table td {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
 }
 </style>
 </head>
