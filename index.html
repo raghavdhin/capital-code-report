@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capital Code — Annual Report FY 2025–26</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: #7a6530;
+  --black: #080808;
+  --off-black: #0f0f0f;
+  --card-bg: #111111;
+  --border: #1e1e1e;
+  --cream: #f7f4ee;
+  --text-primary: #f0ede6;
+  --text-secondary: #888;
+  --text-muted: #444;
+  --green: #1a9e5c;
+  --green-dim: #0f5c34;
+  --red: #e03c3c;
+  --red-dim: #7a1e1e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ── TYPOGRAPHY ── */
+.serif { font-family: 'Playfair Display', serif; }
+.mono { font-family: 'DM Mono', monospace; }
+
+/* ── LAYOUT ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 0 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.hero-gradient {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(transparent, var(--black));
+  pointer-events: none;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.nav-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-body {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.hero-number {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(100px, 18vw, 220px);
+  font-weight: 900;
+  line-height: 0.85;
+  color: var(--text-primary);
+  letter-spacing: -6px;
+  position: relative;
+}
+
+.hero-number .pct {
+  font-size: 0.35em;
+  color: var(--gold);
+  vertical-align: super;
+  letter-spacing: 0;
+}
+
+.hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-top: 12px;
+}
+
+.hero-pills {
+  display: flex;
+  gap: 12px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 16px 24px;
+  border-radius: 2px;
+  min-width: 160px;
+}
+
+.pill-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pill-val.gold { color: var(--gold); }
+.pill-val.green { color: var(--green); }
+
+.pill-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-scroll {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-scroll::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+.hero-period {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-align: right;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 100px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.section-title em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.section-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--border);
+  line-height: 1;
+}
+
+/* ── INVESTOR CARDS ── */
+.investor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.investor-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.investor-card:hover { border-color: var(--gold-dim); }
+
+.investor-card.highlight {
+  border-color: var(--gold-dim);
+  background: linear-gradient(135deg, #161410, #111);
+}
+
+.investor-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.investor-card:hover::before,
+.investor-card.highlight::before { opacity: 1; }
+
+.investor-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.investor-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.investor-stat:last-child { margin-bottom: 0; }
+
+.ist-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.ist-val.gold { color: var(--gold); }
+.ist-val.green { color: var(--green); }
+
+.ist-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fund-total-bar {
+  background: var(--gold);
+  padding: 28px 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.ft-item { display: flex; flex-direction: column; gap: 4px; }
+
+.ft-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--black);
+  line-height: 1;
+}
+
+.ft-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: rgba(0,0,0,0.5);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── CHARTS ── */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.chart-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.chart-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 32px;
+}
+
+.chart-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.chart-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.chart-wrap {
+  position: relative;
+}
+
+/* ── ASSET CLASS BARS ── */
+.asset-bars { display: flex; flex-direction: column; gap: 20px; }
+
+.asset-row { display: flex; flex-direction: column; gap: 8px; }
+
+.asset-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.asset-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.asset-trades {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: 10px;
+}
+
+.asset-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.asset-val.pos { color: var(--green); }
+.asset-val.neg { color: var(--red); }
+
+.bar-track {
+  height: 5px;
+  background: var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 1px;
+  transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── METRICS GRID ── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.metric-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.metric-val.good { color: var(--green); }
+.metric-val.warn { color: var(--gold); }
+.metric-val.bad { color: var(--red); }
+.metric-val.neutral { color: var(--text-primary); }
+
+.metric-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.metric-bench {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.metric-bench span {
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── EQUITY LEADERBOARD ── */
+.equity-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.equity-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.equity-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #161616;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.equity-table tr:hover td { background: #131313; color: var(--text-primary); }
+
+.equity-table td:first-child {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.equity-table td.company-name {
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.equity-table td.pnl-pos {
+  font-family: 'DM Mono', monospace;
+  color: var(--green);
+  font-weight: 500;
+}
+
+.equity-table td.pnl-neg {
+  font-family: 'DM Mono', monospace;
+  color: var(--red);
+  font-weight: 500;
+}
+
+.equity-table .pnl-bar-cell { width: 120px; }
+
+.mini-bar-track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 1px;
+}
+
+/* ── DRAWDOWN SECTION ── */
+.drawdown-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.dd-number-card {
+  background: #100808;
+  border: 1px solid #2a1010;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dd-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+}
+
+.dd-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #664444;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.dd-note {
+  font-size: 14px;
+  color: #665555;
+  line-height: 1.7;
+  margin-top: 24px;
+}
+
+.dd-note strong { color: var(--red); font-weight: 500; }
+
+.culprit-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.culprit-row {
+  background: #0d0808;
+  border: 1px solid #1e1010;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.culprit-name {
+  font-size: 14px;
+  color: #887777;
+}
+
+.culprit-trades {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #444;
+  margin-top: 3px;
+}
+
+.culprit-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* ── LIVE HOLDINGS ── */
+.holdings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.holding-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 24px;
+  position: relative;
+}
+
+.holding-asset {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.holding-qty {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.holding-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.holding-pnl {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.holding-pnl.pos { color: var(--green); }
+.holding-pnl.neg { color: var(--red); }
+
+/* ── FOOTER ── */
+.report-footer {
+  border-top: 1px solid var(--border);
+  padding: 48px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.footer-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* ── DIVIDER ── */
+.gold-line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 0;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ── TOOLTIP ── */
+.chartjs-tooltip { pointer-events: none; }
+
+/* ── CORNER ACCENT ── */
+.corner-accent {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 40px; height: 40px;
+  border-top: 1px solid var(--gold-dim);
+  border-right: 1px solid var(--gold-dim);
+  opacity: 0.4;
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-gradient"></div>
+
+  <div class="container">
+    <nav class="nav fade-up">
+      <div class="nav-logo">Capital Code</div>
+      <div class="nav-meta">Annual Report · FY 2025–26</div>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="hero-body">
+      <div class="hero-eyebrow fade-up delay-1">Fund Performance · 353 Days · 3 Investors · Live Capital</div>
+      <div class="hero-number fade-up delay-2">
+        23.8<span class="pct">%</span>
+      </div>
+      <div class="hero-sub fade-up delay-3">Time-Weighted Rate of Return</div>
+
+      <div class="hero-pills fade-up delay-4">
+        <div class="pill">
+          <span class="pill-val gold">₹12.3816</span>
+          <span class="pill-label">NAV per unit</span>
+        </div>
+        <div class="pill">
+          <span class="pill-val">₹59.3L</span>
+          <span class="pill-label">Total AUM</span>
+        </div>
+        <div class="pill">
+          <span class="pill-val green">₹6.91L</span>
+          <span class="pill-label">Total Profit</span>
+        </div>
+        <div class="pill">
+          <span class="pill-val">159</span>
+          <span class="pill-label">Trades · 54.7% W/R</span>
+        </div>
+        <div class="pill">
+          <span class="pill-val gold">~8%</span>
+          <span class="pill-label">Nifty 50 FY26</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-bottom fade-up delay-5">
+      <div class="hero-scroll">Scroll to explore</div>
+      <div class="hero-period">09 May 2025 → 27 Apr 2026<br>USD/INR ₹94.47 · NAV Base ₹10.00</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INVESTOR PERFORMANCE ═══════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">01 — Investors</div>
+        <h2 class="section-title">All three accounts.<br><em>All in profit.</em></h2>
+      </div>
+      <div class="section-num">01</div>
+    </div>
+
+    <div class="investor-grid">
+      <div class="investor-card highlight">
+        <div class="corner-accent"></div>
+        <div class="investor-name">Yatharth Nanda</div>
+        <div class="investor-stat">
+          <div class="ist-val">₹80,000</div>
+          <div class="ist-label">Capital deployed</div>
+        </div>
+        <div class="investor-stat">
+          <div class="ist-val">₹1,00,303</div>
+          <div class="ist-label">Current value</div>
+        </div>
+        <div class="investor-stat">
+          <div class="ist-val green">+₹20,303</div>
+          <div class="ist-label">Net profit</div>
+        </div>
+        <div class="investor-stat">
+          <div class="ist-val gold">24.26%</div>
+          <div class="ist-label">XIRR</div>
+        </div>
+      </div>
+
+      <div class="investor-card">
+        <div class="investor-name">Ravinder Dhingra</div>
+        <div class="investor-stat">
+          <div class="ist-val">₹35.3L</div>
+          <div class="ist-label">Capital deployed</div>
+        </div>
+        <div class="investor-stat">
+          <div class="ist-val">₹39.9L</div>
+          <div class="ist-label">Current value</div>
+        </div>
+        <div class="investor-stat">
+          <div class="ist-val green">+₹5.17L</div>
+          <div class="ist-label">Net profit</div>
+        </div>
+        <div class="investor-stat">
+          <div class="ist-val gold">24.41%</div>
+          <div class="ist-label">XIRR</div>
+        </div>
+      </div>
+
+      <div class="investor-card">
+        <div class="investor-name">Riya Dhingra</div>
+        <div class="investor-stat">
+          <div class="ist-val">₹16.8L</div>
+          <div class="ist-label">Capital deployed</div>
+        </div>
+        <div class="investor-stat">
+          <div class="ist-val">₹18.3L</div>
+          <div class="ist-label">Current value</div>
+        </div>
+        <div class="investor-stat">
+          <div class="ist-val green">+₹1.54L</div>
+          <div class="ist-label">Net profit</div>
+        </div>
+        <div class="investor-stat">
+          <div class="ist-val gold">21.30%</div>
+          <div class="ist-label">XIRR</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fund-total-bar">
+      <div class="ft-item">
+        <div class="ft-val">₹52.9L</div>
+        <div class="ft-label">Total deployed</div>
+      </div>
+      <div class="ft-item">
+        <div class="ft-val">₹59.3L</div>
+        <div class="ft-label">Current AUM</div>
+      </div>
+      <div class="ft-item">
+        <div class="ft-val">₹6.91L</div>
+        <div class="ft-label">Total profit</div>
+      </div>
+      <div class="ft-item">
+        <div class="ft-val">23.82%</div>
+        <div class="ft-label">Fund TWRR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ASSET CLASS & CUMULATIVE ═══════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">02 — Where money moved</div>
+        <h2 class="section-title">Equity built it.<br><em>Noise almost broke it.</em></h2>
+      </div>
+      <div class="section-num">02</div>
+    </div>
+
+    <div class="chart-grid">
+      <!-- Cumulative PnL chart -->
+      <div class="chart-card">
+        <div class="chart-title">Cumulative Equity PnL</div>
+        <div class="chart-subtitle">Running profit from equity trades, sorted by sell date</div>
+        <div class="chart-wrap" style="height:280px;">
+          <canvas id="cumulativeChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Asset class bars -->
+      <div class="chart-card">
+        <div class="chart-title">PnL by Asset Class</div>
+        <div class="chart-subtitle">Realised profit/loss across all 159 trades</div>
+        <div class="asset-bars" style="margin-top: 16px;">
+          <div class="asset-row">
+            <div class="asset-meta">
+              <div><span class="asset-name">EQUITY</span><span class="asset-trades">67 trades</span></div>
+              <span class="asset-val pos">+₹7,79,941</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#1a9e5c,#6fcf97);"></div>
+            </div>
+          </div>
+          <div class="asset-row">
+            <div class="asset-meta">
+              <div><span class="asset-name">COMMODITY</span><span class="asset-trades">58 trades</span></div>
+              <span class="asset-val neg">−₹1,27,071</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:16.3%;background:#e03c3c;"></div>
+            </div>
+          </div>
+          <div class="asset-row">
+            <div class="asset-meta">
+              <div><span class="asset-name">CRYPTO</span><span class="asset-trades">6 trades</span></div>
+              <span class="asset-val neg">−₹1,16,776</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:15%;background:#e03c3c;"></div>
+            </div>
+          </div>
+          <div class="asset-row">
+            <div class="asset-meta">
+              <div><span class="asset-name">DERIVATIVES</span><span class="asset-trades">28 trades</span></div>
+              <span class="asset-val neg">−₹54,737</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:7%;background:#e03c3c;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border);">
+          <div class="chart-title" style="margin-bottom:16px;">Monthly Equity PnL</div>
+          <div class="chart-wrap" style="height:110px;">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+
+<!-- ══ PERFORMANCE METRICS ═══════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">03 — Risk & Return</div>
+        <h2 class="section-title">The numbers.<br><em>All of them.</em></h2>
+      </div>
+      <div class="section-num">03</div>
+    </div>
+
+    <div class="metrics-grid" style="margin-bottom:2px;">
+      <div class="metric-card">
+        <div class="metric-val gold">23.82%</div>
+        <div class="metric-name">Fund TWRR</div>
+        <div class="metric-bench">Nifty FY26: <span>~8%</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val good">54.7%</div>
+        <div class="metric-name">Win Rate</div>
+        <div class="metric-bench">87W / 72L of 159 trades</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val good">1.00</div>
+        <div class="metric-name">Calmar Ratio</div>
+        <div class="metric-bench">HF benchmark: <span>0.5–2.0</span></div>
+      </div>
+    </div>
+    <div class="metrics-grid" style="margin-bottom:2px;">
+      <div class="metric-card">
+        <div class="metric-val warn">1.48</div>
+        <div class="metric-name">Profit Factor</div>
+        <div class="metric-bench">Target: <span>&gt;1.5</span> · Near miss</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val warn">0.97</div>
+        <div class="metric-name">Recovery Factor</div>
+        <div class="metric-bench">Target: <span>&gt;1.0</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val neutral">18</div>
+        <div class="metric-name">Max Consec. Wins</div>
+        <div class="metric-bench">Max losses: <span>9</span></div>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val bad">0.09</div>
+        <div class="metric-name">Sharpe Ratio</div>
+        <div class="metric-bench">Target: <span>&gt;1.0</span> · Year 2 priority</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val neutral">₹14.77L</div>
+        <div class="metric-name">Gross Profit</div>
+        <div class="metric-bench">Gross loss: <span>₹9.95L</span></div>
+      </div>
+      <div class="metric-card" style="background:#0d0808;border-color:#2a1010;">
+        <div class="metric-val bad">₹4.96L</div>
+        <div class="metric-name">Max Drawdown</div>
+        <div class="metric-bench" style="color:#664444;">Peak unrealised loss</div>
+      </div>
+    </div>
+
+    <!-- Win/Loss donut + trade distribution -->
+    <div class="chart-grid-3" style="margin-top:24px;">
+      <div class="chart-card">
+        <div class="chart-title">Win / Loss Distribution</div>
+        <div class="chart-subtitle">159 total trades</div>
+        <div class="chart-wrap" style="height:180px;display:flex;align-items:center;justify-content:center;">
+          <canvas id="winLossChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Gross Profit vs Loss</div>
+        <div class="chart-subtitle">Before fees</div>
+        <div class="chart-wrap" style="height:180px;display:flex;align-items:center;justify-content:center;">
+          <canvas id="grossChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Trade Count by Asset</div>
+        <div class="chart-subtitle">Volume distribution</div>
+        <div class="chart-wrap" style="height:180px;display:flex;align-items:center;justify-content:center;">
+          <canvas id="tradeCountChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ THE STORM ═════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">04 — The Reckoning</div>
+        <h2 class="section-title">We almost <em>broke.</em><br>We didn't.</h2>
+      </div>
+      <div class="section-num">04</div>
+    </div>
+
+    <div class="drawdown-hero">
+      <div class="dd-number-card">
+        <div>
+          <div class="dd-big">₹4.96L</div>
+          <div class="dd-label">Maximum drawdown · single period</div>
+        </div>
+        <div class="dd-note">
+          At peak drawdown, unrealised losses nearly matched total realised profit. The fund was effectively at break-even on paper. <strong>Three non-equity segments</strong> were responsible — commodity trades running without stop losses, leveraged crypto futures, and oversized derivative positions. The equity book remained untouched throughout.
+        </div>
+      </div>
+
+      <div class="culprit-grid">
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px;">Loss breakdown</div>
+        <div class="culprit-row">
+          <div>
+            <div class="culprit-name">Gold / Commodity (MCX)</div>
+            <div class="culprit-trades">58 trades · Gold futures & mini</div>
+          </div>
+          <div class="culprit-val">−₹1.27L</div>
+        </div>
+        <div class="culprit-row">
+          <div>
+            <div class="culprit-name">Crypto Futures (CoinDCX)</div>
+            <div class="culprit-trades">6 positions · INR/USDT leveraged</div>
+          </div>
+          <div class="culprit-val">−₹1.17L</div>
+        </div>
+        <div class="culprit-row">
+          <div>
+            <div class="culprit-name">F&O (Derivatives)</div>
+            <div class="culprit-trades">28 trades · Nifty futures & options</div>
+          </div>
+          <div class="culprit-val">−₹0.55L</div>
+        </div>
+        <div class="culprit-row" style="background:#0a0a0a;border-color:#1a1a1a;">
+          <div>
+            <div class="culprit-name" style="color:var(--green);">Recovery</div>
+            <div class="culprit-trades" style="color:#1a5c35;">Calmar 1.00 · Factor 0.97</div>
+          </div>
+          <div class="culprit-val" style="color:var(--green);">Survived</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Commodity breakdown chart -->
+    <div class="chart-card">
+      <div class="chart-title">Commodity PnL by Instrument</div>
+      <div class="chart-subtitle">Where the ₹1.27L went — Silver and Gold positions were the primary drag</div>
+      <div class="chart-wrap" style="height:200px;margin-top:16px;">
+        <canvas id="commodityChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LIVE HOLDINGS ══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">05 — Live Holdings</div>
+        <h2 class="section-title">Floating PnL.<br><em>₹2,09,803 unrealised.</em></h2>
+      </div>
+      <div class="section-num">05</div>
+    </div>
+
+    <div class="holdings-grid">
+      <div class="holding-card">
+        <div class="holding-asset">ETH · Main wallet</div>
+        <div class="holding-qty">3.0228 ETH</div>
+        <div class="holding-price">$2,315 · Cost $6,000</div>
+        <div class="holding-pnl pos">+$998.88</div>
+      </div>
+      <div class="holding-card">
+        <div class="holding-asset">BTC · Main wallet</div>
+        <div class="holding-qty">0.0151 BTC</div>
+        <div class="holding-price">$80,220 · Cost $990</div>
+        <div class="holding-pnl pos">+$217.62</div>
+      </div>
+      <div class="holding-card">
+        <div class="holding-asset">SOL · Neverless</div>
+        <div class="holding-qty">27.086 SOL</div>
+        <div class="holding-price">$94 · Cost $2,400</div>
+        <div class="holding-pnl pos">+$141.48</div>
+      </div>
+      <div class="holding-card">
+        <div class="holding-asset">BTC · Neverless</div>
+        <div class="holding-qty">0.0299 BTC</div>
+        <div class="holding-price">$80,220 · Cost $2,400</div>
+        <div class="holding-pnl neg">−$2.79</div>
+      </div>
+      <div class="holding-card">
+        <div class="holding-asset">BWEB · US Equity</div>
+        <div class="holding-qty">99 shares</div>
+        <div class="holding-price">$76.23 · Avg $69.48</div>
+        <div class="holding-pnl pos">+₹84,916</div>
+      </div>
+      <div class="holding-card">
+        <div class="holding-asset">COIN · US Equity</div>
+        <div class="holding-qty">41.13 shares</div>
+        <div class="holding-price">$201.16 · Avg $208.98</div>
+        <div class="holding-pnl neg">−₹3,138</div>
+      </div>
+      <div class="holding-card" style="background:linear-gradient(135deg,#0a120e,#111);border-color:#1a3028;grid-column:span 2;">
+        <div class="holding-asset" style="color:var(--green);">Combined floating PnL</div>
+        <div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--green);line-height:1;margin-top:8px;">₹2,09,803</div>
+        <div style="font-family:'DM Mono',monospace;font-size:12px;color:#1a5c35;margin-top:8px;">Live USD/INR ₹94.47 · Effective entry rate ₹91.30</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+<footer class="report-footer">
+  <div class="container">
+    <div class="gold-line" style="margin-bottom:48px;"></div>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Capital Code</div>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);margin-top:8px;">Equity Research · Portfolio Management</div>
+      </div>
+      <div class="footer-meta">
+        Period: 09 May 2025 → 27 Apr 2026 · 353 days<br>
+        Report generated: 09 May 2026 · Data as at close<br>
+        TWRR = Time-Weighted Rate of Return · NAV base ₹10.00
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.color = '#666';
+Chart.defaults.borderColor = '#1e1e1e';
+Chart.defaults.font.family = "'DM Mono', monospace";
+Chart.defaults.font.size = 11;
+
+const gold = '#C9A84C';
+const green = '#1a9e5c';
+const red = '#e03c3c';
+const dimBorder = '#1e1e1e';
+
+// ── 1. CUMULATIVE EQUITY PnL ──
+const cumulativeData = {
+  labels: ['Jun\'25','Jul\'25','Sep\'25','Oct\'25','Dec\'25','Jan\'26','Apr\'26'],
+  values: [8149, 28479, 289532, 298603, 286694, 286689, 779941]
+};
+
+new Chart(document.getElementById('cumulativeChart'), {
+  type: 'line',
+  data: {
+    labels: cumulativeData.labels,
+    datasets: [{
+      label: 'Cumulative Equity PnL (₹)',
+      data: cumulativeData.values,
+      borderColor: gold,
+      backgroundColor: (ctx) => {
+        const gradient = ctx.chart.ctx.createLinearGradient(0, 0, 0, 280);
+        gradient.addColorStop(0, 'rgba(201,168,76,0.25)');
+        gradient.addColorStop(1, 'rgba(201,168,76,0.0)');
+        return gradient;
+      },
+      borderWidth: 2,
+      pointBackgroundColor: gold,
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      fill: true,
+      tension: 0.4,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `  ₹${ctx.parsed.y.toLocaleString('en-IN')}`
+        }
+      }
+    },
+    scales: {
+      x: { grid: { color: '#161616' }, ticks: { color: '#555' } },
+      y: {
+        grid: { color: '#161616' },
+        ticks: {
+          color: '#555',
+          callback: v => v >= 1000 ? `₹${(v/1000).toFixed(0)}K` : `₹${v}`
+        }
+      }
+    }
+  }
+});
+
+// ── 2. MONTHLY BAR ──
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jun','Jul','Sep','Oct','Dec','Jan','Apr'],
+    datasets: [{
+      data: [8149, 20330, 261054, 9071, -11909, -5, 493251],
+      backgroundColor: ctx => ctx.parsed.y >= 0
+        ? 'rgba(26,158,92,0.7)'
+        : 'rgba(224,60,60,0.7)',
+      borderRadius: 2,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: {
+      callbacks: { label: ctx => `  ₹${ctx.parsed.y.toLocaleString('en-IN')}` }
+    }},
+    scales: {
+      x: { grid: { display: false }, ticks: { color: '#444', font: { size: 10 } } },
+      y: { grid: { color: '#161616' }, ticks: { display: false } }
+    }
+  }
+});
+
+// ── 3. WIN/LOSS DONUT ──
+new Chart(document.getElementById('winLossChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Wins (87)', 'Losses (72)'],
+    datasets: [{
+      data: [87, 72],
+      backgroundColor: ['rgba(26,158,92,0.85)', 'rgba(224,60,60,0.85)'],
+      borderColor: '#111',
+      borderWidth: 3,
+      hoverOffset: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#666', padding: 12, font: { size: 11 } } }
+    }
+  }
+});
+
+// ── 4. GROSS PROFIT/LOSS ──
+new Chart(document.getElementById('grossChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Gross Profit', 'Gross Loss'],
+    datasets: [{
+      data: [1476672, 995316],
+      backgroundColor: ['rgba(201,168,76,0.85)', 'rgba(30,30,30,0.9)'],
+      borderColor: '#111',
+      borderWidth: 3,
+      hoverOffset: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#666', padding: 12, font: { size: 11 } } }
+    }
+  }
+});
+
+// ── 5. TRADE COUNT ──
+new Chart(document.getElementById('tradeCountChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Commodity (58)', 'Equity (67)', 'Derivatives (28)', 'Crypto (6)'],
+    datasets: [{
+      data: [58, 67, 28, 6],
+      backgroundColor: [
+        'rgba(224,60,60,0.7)',
+        'rgba(26,158,92,0.7)',
+        'rgba(201,168,76,0.5)',
+        'rgba(100,100,180,0.6)',
+      ],
+      borderColor: '#111',
+      borderWidth: 3,
+      hoverOffset: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#666', padding: 8, font: { size: 10 } } }
+    }
+  }
+});
+
+// ── 6. COMMODITY BREAKDOWN ──
+new Chart(document.getElementById('commodityChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Silvermic', 'Silverm', 'Goldten', 'Goldpetal', 'Goldm', 'Goldguinea', 'Goldm Opt', 'Crudeoilm', 'Crude Opt', 'Copper F', 'Naturalgas', 'Copper Opt'],
+    datasets: [{
+      label: 'PnL (₹)',
+      data: [-813473, -653799, -1044435, -170811, -569201, -99450, 33988, 107207, 989, 12208, 293, 23],
+      backgroundColor: ctx => ctx.parsed.y < 0
+        ? 'rgba(224,60,60,0.7)'
+        : 'rgba(26,158,92,0.7)',
+      borderRadius: 2,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `  ₹${ctx.parsed.x.toLocaleString('en-IN')}`
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: '#161616' },
+        ticks: {
+          color: '#555',
+          callback: v => v >= 0
+            ? `+₹${(Math.abs(v)/1000).toFixed(0)}K`
+            : `-₹${(Math.abs(v)/1000).toFixed(0)}K`
+        }
+      },
+      y: { grid: { display: false }, ticks: { color: '#666', font: { size: 11 } } }
+    }
+  }
+});
+</script>
+</body>
+</html>
